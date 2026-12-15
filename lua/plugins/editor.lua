@@ -64,7 +64,7 @@ return {
     opts = {
       file_types = { "markdown", "norg", "rmd", "org", "codecompanion" },
       -- keep rendering in insert mode too, so .md reads like a document while editing
-      render_modes = { "n", "c", "t", "i" },
+      render_modes = { "n", "c", "t", "i", "v", "V", "\22" },
       -- reader mode never reveals raw syntax on the cursor line (writer mode = <leader>mw turns rendering off)
       anti_conceal = { enabled = false },
       -- plain document look: bold headings (no icons/background), no gutter signs

@@ -160,6 +160,7 @@ local function md_mode(buf, mode)
     for _, win in ipairs(vim.fn.win_findbuf(buf)) do
       vim.wo[win].conceallevel = reader and 2 or 0
       vim.wo[win].concealcursor = reader and "nvic" or ""
+      vim.wo[win].cursorline = not reader -- full-line cursor highlight only while writing
     end
   end
   apply()
