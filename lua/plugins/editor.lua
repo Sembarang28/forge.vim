@@ -65,8 +65,8 @@ return {
       file_types = { "markdown", "norg", "rmd", "org", "codecompanion" },
       -- keep rendering in insert mode too, so .md reads like a document while editing
       render_modes = { "n", "c", "t", "i" },
-      -- show the raw text of only the cursor line, everything else stays rendered
-      anti_conceal = { enabled = true },
+      -- reader mode never reveals raw syntax on the cursor line (writer mode = <leader>mw turns rendering off)
+      anti_conceal = { enabled = false },
       -- plain document look: bold headings (no icons/background), no gutter signs
       heading = {
         sign = false,

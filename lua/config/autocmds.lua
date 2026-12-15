@@ -39,8 +39,6 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.wo.wrap = true
     vim.wo.linebreak = true
     vim.wo.breakindent = true
-    vim.wo.conceallevel = 2
-    vim.wo.concealcursor = ""
     vim.wo.spell = false
     vim.keymap.set("n", "<leader>cp", "<cmd>MarkdownPreviewToggle<cr>", { buffer = true, desc = "Markdown Preview" })
   end,
@@ -141,5 +139,52 @@ vim.api.nvim_create_autocmd("BufWinLeave", {
         s[1], s[2], s[3], s[4], s[5], s[6]
       vim.w.md_saved = nil
     end
+  end,
+})
+
+-- Markdown reader / writer modes (default: reader)
+--   <leader>mr  reader: fully rendered, syntax (#, **, ``` ...) stays hidden even on the cursor line
+--   <leader>mw  writer: render-markdown off, conceal off -> raw markdown syntax everywhere
+local function md_mode(buf, mode)
+  vim.b[buf].md_mode = mode
+  local reader = mode == "read"
+  local ok, rm = pcall(require, "render-markdown")
+  if ok then
+    pcall(reader and rm.buf_enable or rm.buf_disable)
+  end
+  -- render-markdown restores/sets window options asynchronously; apply ours after it
+  local function apply()
+    if not vim.api.nvim_buf_is_valid(buf) or vim.b[buf].md_mode ~= mode then
+      return
+    end
+    for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+      vim.wo[win].conceallevel = reader and 2 or 0
+      vim.wo[win].concealcursor = reader and "nvic" or ""
+    end
+  end
+  apply()
+  vim.defer_fn(apply, 50)
+  vim.defer_fn(apply, 200)
+end
+
+vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
+  group = md_group,
+  pattern = { "markdown", "rmd" },
+  callback = function(ev)
+    local mode = vim.b[ev.buf].md_mode or "read"
+    -- render-markdown attaches on FileType; apply after it so disable/enable sticks
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(ev.buf) then
+        md_mode(ev.buf, mode)
+      end
+    end)
+    vim.keymap.set("n", "<leader>mr", function()
+      md_mode(ev.buf, "read")
+      vim.notify("Markdown: reader", vim.log.levels.INFO)
+    end, { buffer = ev.buf, desc = "Markdown reader (rendered)" })
+    vim.keymap.set("n", "<leader>mw", function()
+      md_mode(ev.buf, "write")
+      vim.notify("Markdown: writer", vim.log.levels.INFO)
+    end, { buffer = ev.buf, desc = "Markdown writer (raw syntax)" })
   end,
 })

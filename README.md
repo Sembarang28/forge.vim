@@ -30,7 +30,7 @@ Clone it, open `nvim`, and you get LSP, debugging, linting, formatting, Markdown
 | **Linting** | `nvim-lint` (shellcheck) and ESLint diagnostics for JS/TS frameworks |
 | **Formatting** | `conform.nvim` with format-on-save (Ruff, Prettier, stylua, shfmt, clang-format, and more) |
 | **AI** | Full AI development support: Claude Code (`claudecode.nvim`), Codex, Antigravity, and OpenCode, with focus and resume for the last-used tool |
-| **Markdown** | Rendered in-buffer with `render-markdown.nvim`, plus browser preview |
+| **Markdown** | Rendered in-buffer with `render-markdown.nvim`, plus browser preview. `<leader>mr` = reader (always rendered, no syntax shown, default), `<leader>mw` = writer (raw markdown syntax) |
 | **Database** | `.dbml` files render to an SVG schema diagram with one keystroke |
 | **Git** | Inline current-line blame, full commit popup, whole-file blame |
 | **Context** | Sticky header (treesitter-context) pins the enclosing function/block while scrolling |
