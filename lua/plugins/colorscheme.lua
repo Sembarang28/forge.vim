@@ -1,21 +1,23 @@
 return {
-  -- Catppuccin Mocha as the default flavour (LazyVim already wires the integrations)
+  -- VS Code Dark+ look: solid background, muted palette
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
+    "Mofiqul/vscode.nvim",
+    name = "vscode",
     lazy = false,
     priority = 1000,
     opts = {
-      flavour = "mocha",
-      -- let the terminal's opacity + blur show through instead of painting an opaque bg
-      transparent_background = true,
+      style = "dark",
+      transparent = false,
+      italic_comments = false,
+      underline_links = true,
+      disable_nvimtree_bg = true,
     },
   },
 
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin-mocha",
+      colorscheme = "vscode",
     },
   },
 }
