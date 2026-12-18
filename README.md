@@ -1,7 +1,7 @@
 # ⚡ forge.nvim
 
 **A batteries-included Neovim IDE that works out of the box.**
-Built on [LazyVim](https://github.com/LazyVim/LazyVim) and [lazy.nvim](https://github.com/folke/lazy.nvim), tuned for daily work across Python, Go, Rust, C/C++, TypeScript, and modern web frameworks — with a clean VS Code Dark look.
+Built on [LazyVim](https://github.com/LazyVim/LazyVim) and [lazy.nvim](https://github.com/folke/lazy.nvim), tuned for daily work across Python, Go, Rust, C/C++, TypeScript, and modern web frameworks — with a clean Tokyo Night look.
 
 Clone it, open `nvim`, and you get LSP, debugging, linting, formatting, Markdown preview, **full AI development support** (Claude Code, Codex, Antigravity, and OpenCode), and a polished UI — no setup marathon required.
 
@@ -15,7 +15,7 @@ Clone it, open `nvim`, and you get LSP, debugging, linting, formatting, Markdown
 - **Full AI development support.** Claude Code is wired in through [claudecode.nvim](https://github.com/coder/claudecode.nvim) (send selections, add files, review diffs), and Codex, Antigravity, and OpenCode launch from the same keymaps. Jump back into your last AI session with one key.
 - **Read Markdown like a document.** Rendered Markdown in the buffer, plus a live browser preview in a VS Code–style theme.
 - **Find anything fast.** Project-wide live grep (`Ctrl+Shift+F`), hidden files visible in the explorer, and inline git blame.
-- **Looks simple, everywhere.** VS Code Dark theme with a solid background, no blur or transparency.
+- **Looks simple, everywhere.** Tokyo Night theme with a solid background, no blur or transparency.
 - **Keyboard- and mouse-friendly.** Resize splits with `Alt+Arrows` or the mouse.
 
 ---
@@ -24,7 +24,7 @@ Clone it, open `nvim`, and you get LSP, debugging, linting, formatting, Markdown
 
 | Area | What you get |
 | --- | --- |
-| **Theme** | [vscode.nvim](https://github.com/Mofiqul/vscode.nvim) Dark, solid background |
+| **Theme** | [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) Night, solid background |
 | **LSP** | Servers installed and enabled automatically through Mason |
 | **DAP** | `nvim-dap` + `nvim-dap-ui` with adapters for Python, Go, Rust/C/C++, JS/TS |
 | **Linting** | `nvim-lint` (shellcheck) and ESLint diagnostics for JS/TS frameworks |
@@ -127,7 +127,7 @@ lua/config/lazy.lua          lazy.nvim bootstrap, LazyVim extras, colorscheme
 lua/config/options.lua       vim options
 lua/config/keymaps.lua       custom keymaps (live grep, split resize)
 lua/config/autocmds.lua      DBML render, Markdown writing mode and preview
-lua/plugins/colorscheme.lua  VS Code Dark theme, solid background
+lua/plugins/colorscheme.lua  Tokyo Night theme, solid background
 lua/config/ai.lua            AI CLI launchers (Claude, Codex, Antigravity, OpenCode)
 lua/plugins/ai.lua           claudecode.nvim and AI keymaps
 lua/plugins/editor.lua       explorer, git blame, sticky context, Markdown rendering and preview
@@ -140,7 +140,7 @@ assets/vscode-markdown.css   VS Code–style preview theme
 ## 🙏 Credits
 
 - [LazyVim](https://github.com/LazyVim/LazyVim) and [folke](https://github.com/folke) for the base config and plugins
-- [vscode.nvim](https://github.com/Mofiqul/vscode.nvim) for the theme
+- [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) for the theme
 - [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim) for Claude Code integration
 
 ---

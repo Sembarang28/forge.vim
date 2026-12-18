@@ -1,23 +1,23 @@
 return {
-  -- VS Code Dark+ look: solid background, muted palette
+  -- Tokyo Night (bundled with LazyVim), solid background
   {
-    "Mofiqul/vscode.nvim",
-    name = "vscode",
+    "folke/tokyonight.nvim",
     lazy = false,
     priority = 1000,
     opts = {
-      style = "dark",
+      style = "night",
       transparent = false,
-      italic_comments = false,
-      underline_links = true,
-      disable_nvimtree_bg = true,
+      styles = {
+        sidebars = "dark",
+        floats = "dark",
+      },
     },
   },
 
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "vscode",
+      colorscheme = "tokyonight-night",
     },
   },
 }
