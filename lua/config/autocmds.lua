@@ -84,7 +84,8 @@ local function markdown_hl()
   set(0, "RenderMarkdownQuote", { fg = rule })
   set(0, "RenderMarkdownDash", { fg = rule })
   set(0, "RenderMarkdownTableHead", { fg = text, bold = true })
-  set(0, "RenderMarkdownTableRow", { fg = rule })
+  set(0, "RenderMarkdownTableRow", { fg = "#3b4261" })
+  set(0, "RenderMarkdownH1", { fg = "#e6e9f5", bold = true })
   set(0, "RenderMarkdownChecked", { fg = text })
   set(0, "RenderMarkdownUnchecked", { fg = text })
   for _, g in ipairs({
@@ -161,6 +162,11 @@ local function md_mode(buf, mode)
       vim.wo[win].conceallevel = reader and 2 or 0
       vim.wo[win].concealcursor = reader and "nvic" or ""
       vim.wo[win].cursorline = not reader -- full-line cursor highlight only while writing
+      if reader then -- other plugins (snacks statuscolumn) may re-enable the gutter: keep it clean
+        vim.wo[win].number, vim.wo[win].relativenumber, vim.wo[win].signcolumn = false, false, "no"
+        vim.wo[win].statuscolumn = "    "
+        vim.wo[win].foldcolumn = "0"
+      end
     end
   end
   apply()

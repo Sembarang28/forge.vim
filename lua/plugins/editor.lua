@@ -71,6 +71,7 @@ return {
       heading = {
         sign = false,
         icons = { "", "", "", "", "", "" },
+        position = "inline", -- drop the hidden "###" width so headings align with the text
         backgrounds = {},
         width = "full",
         border = false,
@@ -89,7 +90,7 @@ return {
         unchecked = { icon = "☐ " },
         checked = { icon = "☑ " },
       },
-      pipe_table = { preset = "none", style = "full", cell = "padded", border_virtual = true },
+      pipe_table = { preset = "round", style = "full", cell = "padded", padding = 1, border_virtual = false },
       quote = { repeat_linebreak = true },
       link = { enabled = true, image = "", email = "", hyperlink = "", custom = {} },
     },
